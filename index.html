@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tug'ilgan kuningiz bilan!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="hearts">
+        <span>✦</span>
+        <span>·</span>
+        <span>✧</span>
+        <span>·</span>
+        <span>✦</span>
+    </div>
+
+    <main class="container">
+
+        <!-- 0-sahifa: Sham puflash videosi -->
+        <div id="introVideoScene">
+            <h1 class="intro-title">Tilak bildiring... ✨</h1>
+
+            <video id="introVideo" playsinline>
+                <source src="videos/video1.mp4" type="video/mp4">
+                Brauzeringiz videoni qo'llab-quvvatlamaydi.
+            </video>
+
+            <p class="intro-caption">
+                Bir lahza to'xtang, eng ezgu maqsadlaringizni<br>
+                niyat qiling va shamlarni puflang...
+            </p>
+
+            <button id="introStartBtn">Boshlash →</button>
+        </div>
+
+        <!-- 1-sahifa: Konvert -->
+        <div id="firstScene" class="hidden">
+            <div class="envelope" id="envelope">
+                <div class="letter">
+                    <span class="letter-heart">✉️</span>
+                    <p>Siz uchun maxsus<br>tabriknoma...</p>
+                </div>
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="seal">✦</div>
+            </div>
+
+            <h1>Hurmatli inson uchun</h1>
+            <p class="subtitle">Bugungi kun munosabati bilan kichik bir sovg'acha🙃...</p>
+
+            <button id="openBtn">Ochish</button>
+
+            <div class="greeting hidden" id="greeting">
+                <h2>Tug'ilgan kuningiz bilan! 🎂</h2>
+                <p>
+                    Hayot yo'limda uchragan qadrli insonlardan birisiz.
+                    Oldinda sizni yanada ulkan zafarlar va yorqin kunlar kutishini tilayman.
+                </p>
+                <button id="nextBtn">Davom etish →</button>
+            </div>
+        </div>
+
+        <!-- 2-sahifa: Tug'ilgan kun -->
+        <div id="birthdayScene" class="hidden">
+            <div class="cake">🎂</div>
+
+            <h1 class="birthday-title">Tavallud ayyomingiz muborak!</h1>
+
+            <p class="birthday-text">
+                Bugun sizning kuningiz.<br>
+                Hayotingiz doimo mazmunli lahzalar,<br>
+                mustahkam sog'lik va muvaffaqiyatlarga boy bo'lsin.
+            </p>
+
+            <div class="birthday-sticker">✦ &nbsp; ✨ &nbsp; ✦</div>
+
+            <p class="love-text">May my Lord bless you with the joy of both worlds, 
+                and illuminate your soul with the radiance of His nearness.🌻.</p>
+
+            <button id="videoNextBtn">Maxsus videoni ko'rish →</button>
+        </div>
+
+        <!-- 3-sahifa: Video -->
+        <div id="videoScene" class="hidden">
+            <h1 class="video-title">Biroz lirik chekinish😁</h1>
+
+            <video id="birthdayVideo" controls>
+                <source src="videos/birthday-video.mp4" type="video/mp4">
+                Brauzeringiz videoni qo'llab-quvvatlamaydi.
+            </video>
+
+            <p class="video-text">Davom etish uchun videoni oxirigacha tomosha qiling😁</p>
+
+            <button id="wishBtn" class="hidden">Tilakni ochish →</button>
+        </div>
+
+        <!-- 4-sahifa: Tilak -->
+        <div id="wishScene" class="hidden">
+            <div class="wish-heart">✨</div>
+
+            <h1>Samimiy tilaklar</h1>
+
+            <p id="wishMessage" class="wish-message">
+                Oldingizga qo'ygan barcha ezgu niyatlar, yuksak marralarga erishishingizni,
+                har bir boshlagan ishingiz baroridan kelishini va
+                hayotingizda xotirjamlik hamda quvonch doimiy hamroh bo'lishini tilayman!☺️
+            </p>
+
+            <button id="memoriesBtn">Qadrli lahzalar →</button>
+        </div>
+
+        <!-- 5-sahifa: Xotiralar -->
+        <div id="memoriesScene" class="hidden">
+            <h1>Esda qolarli lahzalar</h1>
+
+            <div class="memory-card" id="memoryCard">
+                <div class="memory-photo" id="memoryPhoto">📸</div>
+
+                <p id="memoryCaption">
+                    Ba'zi insonlarning o'rni va bergan saboqlari hayotimizda o'chmas iz qoldiradi...
+                </p>
+            </div>
+
+            <button id="memoryNextBtn">Keyingisi →</button>
+
+            <button id="finalBtn" class="hidden">
+                Yana bir sahifa bor →
+            </button>
+        </div>
+
+        <!-- 7-sahifa: Ochiladigan kitob -->
+        <div id="bookScene" class="hidden">
+            <div class="book-container">
+                <p class="book-progress" id="bookProgress">01 / 05</p>
+
+                <div class="book-spread" id="bookSpread">
+                    <!-- Chap sahifa -->
+                    <div class="book-left-page">
+                        <div class="left-page-decoration">
+                            <span>✦</span>
+                            <p>Samimiy tilaklar <br>va e'tirof kitobi</p>
+                            <span>📖</span>
+                        </div>
+                    </div>
+
+                    <!-- O'ng sahifa -->
+                    <div class="book-right-page">
+                        <h2 id="bookChapterTitle"></h2>
+
+                        <div class="book-image-container">
+                            <img id="bookImage" src="" alt="Sahifa tasviri">
+                        </div>
+
+                        <p id="bookText"></p>
+                    </div>
+
+                    <!-- Varaqlanadigan sahifa -->
+                    <div class="book-flip-page" id="bookFlipPage">
+                        <div class="book-flip-front">
+                            <p>Keyingi sahifa</p>
+                            <span>→</span>
+                        </div>
+
+                        <div class="book-flip-back">
+                            <p>Yana bir yorqin xotira...</p>
+                            <span>✦</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="nextChapterBtn">Keyingi bob →</button>
+
+                <button id="closeBookBtn" class="hidden">
+                    Kitobni yopish
+                </button>
+            </div>
+        </div>
+
+        <button id="musicBtn" class="music-btn">
+            ♫ Musiqani yoqish
+        </button>
+
+        <!-- Musiqa -->
+        <audio id="birthdayMusic" src="music/birthday.mp3" loop></audio>
+<!-- 8-sahifa: Interaktiv bosqichlar -->
+        <div id="timelineScene" class="hidden">
+            <h1>Muhim bosqichlar</h1>
+            <p class="subtitle">Bosqichlarni birma-bir tanlang.</p>
+
+            <!-- Yuqori progress chizig'i va nuqtalar -->
+            <div class="stepper-container">
+                <div class="stepper-line-bg">
+                    <div class="stepper-line-fill" id="stepperFill"></div>
+                </div>
+
+                <div class="step-node active" data-step="0">
+                    <span class="step-num">01</span>
+                    <span class="step-label">Ilk qadam</span>
+                </div>
+                <div class="step-node" data-step="1">
+                    <span class="step-num">02</span>
+                    <span class="step-label">Ishonch</span>
+                </div>
+                <div class="step-node" data-step="2">
+                    <span class="step-num">03</span>
+                    <span class="step-label">Ehtirom</span>
+                </div>
+                <div class="step-node" data-step="3">
+                    <span class="step-num">04</span>
+                    <span class="step-label">Bugun</span>
+                </div>
+            </div>
+
+            <!-- Asosiy dinamik karta -->
+            <div class="stage-card" id="stageCard">
+                <div class="stage-top">
+                    <span class="stage-badge" id="stageBadge">I BOSQICH • BOSHLANISH</span>
+                    <span class="stage-icon" id="stageIcon">🧭</span>
+                </div>
+
+                <h2 id="stageTitle">Manfatli ilm.</h2>
+
+                <p id="stageDesc">
+                    Sizdan o'rgangan ilk bilimlarim va o'zgacha yondashuvingiz menga butunlay yangi yo'nalish ochib bergan kun.
+                </p>
+
+                <div class="stage-quote" id="stageQuote">
+                    «To'g'ri ko'rsatilgan birgina yo'nalish — kelajakdagi katta natijalarning boshlanishidir.»
+                </div>
+            </div>
+
+            <div class="stage-controls">
+                <button id="nextStageBtn">Keyingi bosqich →</button>
+                <button id="toLockBtn" class="hidden">Yakuniy sahifaga o'tish →</button>
+            </div>
+        </div>
+
+        <!-- 9-sahifa: Sirli kod (Qulf) -->
+        <div id="lockScene" class="hidden">
+            <div class="lock-icon" id="lockIcon">🔒</div>
+            <h1>Maxsus kirish kodi</h1>
+            <p class="subtitle" id="lockHint">
+                Yakuniy maktubni ochish uchun meni stayankadan olib ketgan sanani va oyni kiriting😁<br>
+                <span style="font-size: 13px; color: #64748b;">(Masalan: 1512 )</span>
+            </p>
+
+            <div class="passcode-box">
+                <input type="text" id="passcodeInput" maxlength="4" placeholder="••••" autocomplete="off">
+            </div>
+
+            <p id="lockError" class="lock-error hidden">Kod noto'g'ri kiritildi, qayta urinib ko'ring.</p>
+
+            <button id="unlockBtn">Qulfni ochish →</button>
+        </div>
+
+        <!-- 6-sahifa: Yakuniy maktub -->
+        <div id="finalScene" class="hidden">
+            <div id="finalLetter" class="hidden">
+                <div class="final-heart">✦</div>
+
+                <h1 class="final-title">Chuqur hurmat va ehtirom bilan</h1>
+
+                <div class="final-letter">
+                    <p class="letter-title">Qadrli insonimga...</p>
+
+                    <p>
+                        Ustozlarim safidan o'rin olganingiz, bergan bilimingiz va
+                         xalqaro imkoniyatlarga yo'l topishimga sababchilardan biri bo'lganingiz uchun chin dildan minnatdorman. 
+                         Ba'zi insonlar hayotimizga kirib, dunyoqarashimizni va o'zimizga bo'lgan
+                        ishonchimizni butunlay ijobiy tomonga o'zgartirib yuboradi.
+                    </p>
+
+                    <p>
+                         Allohim tashvishlaringizni tichlik bilan almashtirsin, 
+                         o'zingiz orzu qilgan jamiki ezgu niyatlaringizga osonlik bilan erishing. 
+                         Ahli ummatga manfaati tegadigan solih-soliha insonlarning ustozi, 
+                         otasi bo'lishlik, el hurmatida yuzi nurli inson bo'lib yurishlikni nasib qilsin.
+                    </p>
+
+                    <p>
+                        Doimo sog'-salomat bo'ling, yuzingizdan tabassum arimasin.
+                        Kelajakdagi barcha rejalaringiz o'zingiz kutganingizdan ham
+                        ziyoda bo'lib amalga oshishini tilayman. <b> Stay blessed and keep smiling always🌷!</b>
+                    </p>
+
+                    <p id="finalEnding" class="final-ending hidden">
+                        Eng yaxshi natijalar va yorqin kunlar hamisha hamrohingiz bo'lsin.<br><br>
+                        Samimiy tilaklar bilan, Ergashoy ✨
+                    </p>
+                </div>
+
+                <div id="finalFlowers" class="final-flowers hidden">
+                    ✦ &nbsp; — &nbsp; ✧ &nbsp; — &nbsp; ✦
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1221 @@
+/* ===== UMUMIY SOZLAMALAR ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #e9eff5;
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(30, 58, 95, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.09) 0%, transparent 45%),
+        linear-gradient(rgba(30, 58, 95, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 58, 95, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: #1e293b;
+    position: relative;
+}
+
+/* Ekranning ikki chetidagi yumshoq nurlar */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    animation: ambientFloat 10s ease-in-out infinite alternate;
+}
+
+body::before {
+    top: -100px;
+    left: -100px;
+    background: rgba(30, 58, 95, 0.14);
+}
+
+body::after {
+    bottom: -100px;
+    right: -100px;
+    background: rgba(100, 116, 139, 0.16);
+    animation-delay: 4s;
+}
+
+@keyframes ambientFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.1); }
+}
+
+.container {
+    text-align: center;
+    padding: 36px 32px;
+    width: 92%;
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    box-shadow: 
+        0 20px 50px rgba(15, 23, 42, 0.08),
+        0 1px 3px rgba(15, 23, 42, 0.05);
+    margin: 25px auto;
+}
+
+/* Kitob sahifasi ochilganda konteyner kengayadi */
+main.container:has(#bookScene:not(.hidden)) {
+    max-width: 940px;
+    padding: 30px 25px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 14px;
+    color: #0f172a;
+    font-weight: normal;
+    letter-spacing: 0.3px;
+}
+
+button {
+    border: 1px solid #cbd5e1;
+    padding: 13px 32px;
+    background: #1e3a5f;
+    color: #ffffff;
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    margin: 6px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: #0f294a;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+
+/* ===== 0-SAHIFA: BOSHLANG'ICH VIDEO ===== */
+
+#introVideoScene {
+    text-align: center;
+    width: 100%;
+    animation: appear 1.2s ease;
+}
+
+.intro-title {
+    font-size: 30px;
+    margin-bottom: 22px;
+    color: #0f172a;
+}
+
+#introVideo {
+    width: auto;
+    max-width: 100%;
+    max-height: 55vh;
+    border-radius: 14px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.15);
+    background: transparent;
+}
+
+.intro-caption {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #475569;
+    margin-top: 20px;
+}
+
+#introStartBtn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 13px 34px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1e3a5f, #2c5282);
+    color: #ffffff;
+    font-size: 17px;
+}
+
+/* ===== 1-SAHIFA: KONVERT ===== */
+
+.envelope {
+    width: 230px;
+    height: 155px;
+    margin: 0 auto 35px;
+    position: relative;
+    cursor: pointer;
+    animation: float 3.5s ease-in-out infinite;
+    perspective: 1000px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #94a3b8;
+    border-radius: 8px;
+}
+
+.letter {
+    position: absolute;
+    width: 190px;
+    height: 125px;
+    background: #ffffff;
+    left: 20px;
+    top: 15px;
+    border-radius: 5px;
+    z-index: 2;
+    transform: translateY(0);
+    padding-top: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.08);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 1s ease;
+}
+
+.letter-heart {
+    font-size: 28px;
+    color: #1e3a5f;
+}
+
+.letter p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #334155;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 95px solid #cbd5e1;
+    transform-origin: top;
+    transition: transform 0.8s ease-in-out;
+    backface-visibility: hidden;
+    z-index: 4;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 115px solid #b8c7d9;
+    border-right: 115px solid #b8c7d9;
+    border-top: 78px solid transparent;
+    border-bottom: 77px solid #9fb3c8;
+    border-radius: 0 0 8px 8px;
+    z-index: 3;
+}
+
+.seal {
+    position: absolute;
+    top: 65px;
+    left: 95px;
+    width: 40px;
+    height: 40px;
+    background: #1e3a5f;
+    border-radius: 50%;
+    color: #f8fafc;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    transition: 0.8s;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .seal {
+    transform: scale(0.5);
+    opacity: 0;
+}
+
+.envelope.open .letter {
+    transform: translateY(-125px) scale(1.08);
+    z-index: 6;
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.18);
+}
+
+.envelope.open {
+    animation: envelopeOpen 1s ease forwards;
+}
+
+.envelope.open .letter p,
+.envelope.open .letter-heart {
+    animation: letterContent 1s ease 0.4s both;
+}
+
+@keyframes envelopeOpen {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes letterContent {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 25px;
+}
+
+.greeting {
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.greeting h2 {
+    font-size: 26px;
+    color: #0f172a;
+    font-weight: normal;
+}
+
+.greeting p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #334155;
+}
+
+/* ===== 2-SAHIFA: TUG'ILGAN KUN ===== */
+
+#birthdayScene {
+    animation: appear 1s ease;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 15px 0;
+    animation: cakeBounce 2.5s infinite;
+}
+
+.birthday-title {
+    font-size: 30px;
+    color: #0f172a;
+}
+
+.birthday-text {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #334155;
+}
+
+.birthday-sticker {
+    font-size: 24px;
+    color: #64748b;
+    margin: 20px 0;
+}
+
+.love-text {
+    font-size: 18px;
+    color: #1e3a5f;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+@keyframes cakeBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Konfetti */
+.confetti {
+    position: fixed;
+    top: -50px;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 100;
+    animation: confettiFall 4.5s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(540deg);
+        opacity: 0;
+    }
+}
+
+/* ===== 3-SAHIFA: VIDEO ===== */
+
+#videoScene {
+    width: 100%;
+    padding: 20px;
+    animation: appear 1s ease;
+}
+
+.video-title {
+    color: #0f172a;
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+#birthdayVideo {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    max-height: 70vh;
+    margin: 0 auto;
+    border: 3px solid #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+    background: #0f172a;
+}
+
+.video-text {
+    color: #475569;
+    font-size: 15px;
+    margin: 18px 0;
+}
+
+/* ===== 4-SAHIFA: TILAK ===== */
+
+#wishScene {
+    animation: appear 1s ease;
+}
+
+.wish-heart {
+    font-size: 46px;
+    color: #1e3a5f;
+    margin-bottom: 10px;
+}
+
+.wish-message {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    margin: 20px 0 25px;
+    line-height: 1.85;
+    font-size: 17px;
+    color: #1e293b;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+}
+
+/* ===== 5-SAHIFA: XOTIRALAR ===== */
+
+#memoriesScene {
+    animation: appear 0.8s ease;
+}
+
+#memoriesScene h1 {
+    font-size: 27px;
+}
+
+.memory-card {
+    background: #ffffff;
+    padding: 15px;
+    max-width: 340px;
+    margin: 25px auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.1);
+    transform: rotate(-1.5deg);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.memory-card:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.memory-photo {
+    background: #f1f5f9;
+    height: 270px;
+    overflow: hidden;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-enter {
+    animation: photoEnter 0.9s ease-out both;
+}
+
+@keyframes photoEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.memory-photo.photo-changing {
+    opacity: 0;
+    transform: scale(0.94);
+}
+
+.memory-card.photo-moving {
+    transform: rotate(1.5deg) scale(0.98);
+}
+
+.memory-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #334155;
+    padding: 10px 5px 4px;
+}
+
+#memoryCaption {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#memoryCaption.caption-changing {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* ===== MUSIQA TUGMASI ===== */
+
+.music-btn {
+    margin-top: 16px;
+    background: #334155;
+    color: #f8fafc;
+    font-size: 14px;
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: 1px solid #475569;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.music-btn:hover {
+    background: #1e293b;
+}
+
+.music-btn.playing {
+    background: #1e3a5f;
+    border-color: #60a5fa;
+}
+
+/* Sichqoncha ortidan uchqunlar */
+.mouse-heart {
+    position: fixed;
+    pointer-events: none;
+    user-select: none;
+    color: #475569;
+    z-index: 9999;
+    animation: sparkleFly 1s ease-out forwards;
+}
+
+@keyframes sparkleFly {
+    0% {
+        opacity: 0.85;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) scale(0.5);
+    }
+}
+
+/* ===== 6-SAHIFA: YAKUNIY MAKTUB ===== */
+
+#finalScene {
+    width: 100%;
+    padding: 10px;
+    animation: finalAppear 1.5s ease;
+}
+
+#finalLetter {
+    animation: finalLetterOpen 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.final-heart {
+    font-size: 48px;
+    color: #1e3a5f;
+    margin-bottom: 8px;
+    display: inline-block;
+    animation: starPulse 2.2s ease-in-out infinite;
+}
+
+.final-title {
+    font-size: 27px;
+    color: #0f172a;
+    margin: 8px 0 20px;
+    animation: endingAppear 1.2s ease 0.3s both;
+}
+
+.final-letter {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+    text-align: left;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    animation: letterAppear 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.letter-title {
+    text-align: center;
+    color: #1e3a5f;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    animation: endingAppear 1s ease 0.5s both;
+}
+
+/* Maktub ichidagi xatboshilar ketma-ket silliq chiqadi */
+.final-letter p:nth-child(2) {
+    animation: endingAppear 1s ease 0.9s both;
+}
+
+.final-letter p:nth-child(3) {
+    animation: endingAppear 1s ease 1.5s both;
+}
+
+.final-letter p:nth-child(4) {
+    animation: endingAppear 1s ease 2.1s both;
+}
+
+.final-ending {
+    text-align: center;
+    color: #1e3a5f;
+    font-weight: bold;
+    margin-top: 22px;
+    animation: endingAppear 1.5s ease forwards;
+}
+
+.final-flowers {
+    font-size: 22px;
+    color: #475569;
+    margin-top: 20px;
+    animation: flowersAppear 1.5s ease forwards, float 3.5s ease-in-out 1.5s infinite;
+}
+
+/* Yakuniy sahifa animatsiyalari */
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes finalLetterOpen {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.92);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes starPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.18);
+        opacity: 1;
+    }
+}
+
+@keyframes endingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flowersAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.6);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Yakuniy sahifadagi uchuvchi yulduzchalar */
+
+.final-flying-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #1e3a5f;
+    z-index: 9999;
+    pointer-events: none;
+    animation: heartFlyUp 4.5s ease-out forwards;
+}
+
+@keyframes heartFlyUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(0.5);
+    }
+    15% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(360deg) scale(1.4);
+    }
+}
+
+/* ===== 7-SAHIFA: OCHILADIGAN KITOB ===== */
+
+main.container:has(#bookScene:not(.hidden)) {
+    max-width: 100%;
+    padding: 25px 20px;
+}
+
+#bookScene {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.book-container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+.book-progress {
+    color: #475569;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.book-spread {
+    position: relative;
+    display: flex;
+    width: 100%;
+    max-width: 820px;
+    height: 470px;
+    margin: 15px auto;
+    perspective: 1800px;
+    border-radius: 10px;
+    filter: drop-shadow(0 18px 25px rgba(15, 23, 42, 0.14));
+}
+
+.book-left-page,
+.book-right-page {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+}
+
+.book-left-page {
+    border-radius: 12px 2px 2px 12px;
+    background: linear-gradient(
+        to right,
+        #e2e8f0,
+        #ffffff 8%,
+        #ffffff 95%,
+        #f1f5f9
+    );
+}
+
+.book-right-page {
+    border-radius: 2px 12px 12px 2px;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 22px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    background: linear-gradient(
+        to left,
+        #e2e8f0,
+        #ffffff 7%,
+        #ffffff 94%,
+        #f1f5f9
+    );
+}
+
+.book-right-page::-webkit-scrollbar {
+    display: none;
+}
+
+.book-spread::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 18px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to right,
+        rgba(15, 23, 42, 0.12),
+        rgba(255, 255, 255, 0.7),
+        rgba(15, 23, 42, 0.10)
+    );
+    z-index: 5;
+    pointer-events: none;
+}
+
+.left-page-decoration {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: #1e3a5f;
+}
+
+.left-page-decoration span {
+    font-size: 28px;
+    color: #475569;
+}
+
+.left-page-decoration p {
+    font-size: 22px;
+    line-height: 1.8;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #1e293b;
+    text-align: center;
+}
+
+#bookChapterTitle {
+    color: #0f172a;
+    font-weight: normal;
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 14px;
+    flex-shrink: 0;
+}
+
+.book-image-container {
+    width: 100%;
+    height: 185px;
+    min-height: 185px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border: 3px solid #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+#bookImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#bookText {
+    color: #334155;
+    font-size: 14.5px;
+    line-height: 1.75;
+    text-align: left;
+    margin: 0;
+}
+
+/* Varaqlanadigan sahifa */
+.book-flip-page {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    z-index: 4;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.book-flip-page.flipping {
+    visibility: visible;
+    animation: pageFlip 0.75s ease-in-out forwards;
+}
+
+@keyframes pageFlip {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(-180deg); }
+}
+
+.book-flip-front,
+.book-flip-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e3a5f;
+    font-size: 19px;
+    backface-visibility: hidden;
+    box-shadow: 0 0 15px rgba(15, 23, 42, 0.1);
+}
+
+.book-flip-front {
+    background: linear-gradient(to right, #e2e8f0, #ffffff 15%);
+}
+
+.book-flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(to left, #e2e8f0, #ffffff 15%);
+}
+
+#nextChapterBtn,
+#closeBookBtn {
+    margin-top: 24px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #1e3a5f, #2c5282);
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* ===== SAHNALAR O'TISH ANIMATSIYASI ===== */
+
+#firstScene:not(.hidden),
+#birthdayScene:not(.hidden),
+#videoScene:not(.hidden),
+#wishScene:not(.hidden),
+#memoriesScene:not(.hidden),
+#bookScene:not(.hidden),
+#finalScene:not(.hidden) {
+    animation: sceneFadeIn 0.8s ease both;
+}
+
+@keyframes sceneFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sceneFadeOut {
+    animation: sceneFadeOut 0.45s ease forwards !important;
+}
+
+@keyframes sceneFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.98);
+    }
+}
+
+/* ===== MOBIL MOSLASHUV ===== */
+
+@media (max-width: 600px) {
+    .container { padding: 15px; }
+    h1, .intro-title, .birthday-title { font-size: 25px; }
+    .birthday-text, .intro-caption { font-size: 16px; }
+    .memory-photo { height: 240px; }
+    .final-letter { padding: 20px; font-size: 15px; }
+
+    #bookScene { max-width: 100%; }
+    .book-container { padding: 5px; }
+    .book-spread { height: 420px; }
+    .book-left-page { width: 35%; }
+    .book-right-page, .book-flip-page { width: 65%; padding: 16px 12px; }
+    .left-page-decoration p { font-size: 15px; }
+    #bookChapterTitle { font-size: 15px; margin-bottom: 10px; }
+    .book-image-container { height: 135px; min-height: 135px; margin-bottom: 10px; }
+    #bookText { font-size: 12.5px; line-height: 1.6; }
+}
+/* ===== 8-SAHIFA: INTERAKTIV BOSQICHLAR ===== */
+
+#timelineScene {
+    width: 100%;
+    animation: appear 0.8s ease;
+}
+
+.stepper-container {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 28px auto 24px;
+    padding: 0 10px;
+}
+
+.stepper-line-bg {
+    position: absolute;
+    top: 19px;
+    left: 32px;
+    right: 32px;
+    height: 3px;
+    background: #cbd5e1;
+    border-radius: 3px;
+    z-index: 1;
+}
+
+.stepper-line-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1e3a5f, #3b82f6);
+    border-radius: 3px;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step-node {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    width: 70px;
+}
+
+.step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.35s ease;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.step-label {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #64748b;
+    transition: all 0.3s ease;
+}
+
+.step-node.completed .step-num {
+    background: #e2e8f0;
+    border-color: #1e3a5f;
+    color: #1e3a5f;
+}
+
+.step-node.active .step-num {
+    background: #1e3a5f;
+    border-color: #1e3a5f;
+    color: #ffffff;
+    transform: scale(1.16);
+    box-shadow: 0 6px 18px rgba(30, 58, 95, 0.28);
+}
+
+.step-node.active .step-label {
+    color: #0f172a;
+    font-weight: bold;
+}
+
+/* Dinamik karta */
+.stage-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 24px 22px;
+    text-align: left;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.stage-card.stage-changing {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+}
+
+.stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.stage-badge {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    color: #1e3a5f;
+    background: #f1f5f9;
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.stage-icon {
+    font-size: 28px;
+}
+
+.stage-card h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    color: #0f172a;
+    font-weight: normal;
+}
+
+.stage-card p {
+    margin: 0 0 16px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #334155;
+}
+
+.stage-quote {
+    background: #f8fafc;
+    border-left: 3px solid #1e3a5f;
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.stage-controls {
+    margin-top: 22px;
+}
+
+/* ===== 9-SAHIFA: SIRLI KOD (QULF) ===== */
+
+#lockScene {
+    width: 100%;
+    animation: appear 0.8s ease;
+}
+
+.lock-icon {
+    font-size: 54px;
+    margin-bottom: 10px;
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+
+.lock-icon.unlocked {
+    transform: scale(1.2) rotate(-10deg);
+}
+
+.passcode-box {
+    margin: 22px auto;
+}
+
+#passcodeInput {
+    width: 180px;
+    padding: 12px 16px;
+    font-size: 26px;
+    font-family: Georgia, serif;
+    text-align: center;
+    letter-spacing: 8px;
+    color: #0f172a;
+    background: #ffffff;
+    border: 2px solid #94a3b8;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+#passcodeInput:focus {
+    border-color: #1e3a5f;
+    box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.12);
+}
+
+.lock-error {
+    color: #b91c1c;
+    font-size: 14px;
+    margin: 8px 0 14px;
+}
+
+.shake-error {
+    border-color: #b91c1c !important;
+    animation: shakeBox 0.4s ease;
+}
+
+@keyframes shakeBox {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-6px); }
+}
